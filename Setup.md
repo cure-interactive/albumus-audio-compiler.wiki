@@ -1,140 +1,59 @@
-# Albumus Audio Compiler - Setup Guide
+# Setup
 
-This guide explains how to install and run the **Albumus Audio Compiler**, a Python-based tool that compiles structured music folders into fully tagged, multi-format albums with embedded album art.
+> Published from `wiki/Setup.md` at source commit `9b12e3354e2eda47aaf89686e3f6855734f5b9a0`. Do not edit this generated page directly.
+<!-- paf-wiki-output source=wiki/Setup.md commit=9b12e3354e2eda47aaf89686e3f6855734f5b9a0 digest=sha256:b5f582942bdb1a98fd22226621572a26c698d0901667a6734ff6878967174e9c -->
 
----
+
+This historical URL remains available for existing bookmarks. Continue to the
+[Albumus Audio Compiler - Setup Guide](Albumus-Audio-Compiler-Setup-Guide).
+
+The original section headings below link to the same sections in that reference.
+
+## Albumus Audio Compiler - Setup Guide
+
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#albumus-audio-compiler---setup-guide).
 
 ## 📦 Requirements
 
-Before you begin, install the following:
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#-requirements).
 
 ### 1. Python 3.9+
-Install from [https://www.python.org/downloads/](https://www.python.org/downloads/)
 
-On Linux, ensure `tkinter` is also installed:
-```bash
-sudo apt install python3-tk
-````
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#1-python-39).
 
 ### 2. FFmpeg
 
-Albumus uses FFmpeg for audio conversion. Download and install:
-
-* [FFmpeg Official Site](https://ffmpeg.org/download.html)
-* Make sure it's accessible from the terminal:
-
-```bash
-ffmpeg -version
-```
-
----
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#2-ffmpeg).
 
 ## 📚 Python Dependencies
 
-Install Python packages using:
-
-```bash
-pip install -r requirements.txt
-```
-
-This installs:
-
-* `mutagen` – for reading/writing metadata
-* `Pillow` – for image resizing
-* `customtkinter` – GUI support
-
----
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#-python-dependencies).
 
 ## 📂 Folder Structure Overview
 
-```
-albumus-audio-compiler/
-├── config/
-│   ├── settings.json              # Global settings (created or updated automatically)
-│   └── default/
-│       └── project/config.json    # Default per-project config fallback
-├── example/
-│   └── min/                       # A minimal working project
-├── source/
-│   └── python_packages_custom/    # Core logic and task scripts
-└── gui.py                         # Launches the GUI
-```
-
----
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#-folder-structure-overview).
 
 ## 🚀 First-Time Setup
 
-1. **Clone or extract the project**
-
-2. **(Optional) Review default settings**
-
-   * Edit `config/default/project/config.json` to customize output formats, image sizes, and audio quality defaults.
-
-3. **Run the GUI**
-
-```bash
-python gui.py
-```
-
-4. **Or run directly from the terminal**
-
-```bash
-python source/python_packages_custom/compile_audio.py
-```
-
----
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#-first-time-setup).
 
 ## 🧪 Using the Examples
 
-You can use `example/min` as a reference project or duplicate it to create your own.
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#-using-the-examples).
 
 ### Create a New Project
 
-1. Copy `example/min` to a new location.
-
-2. Ensure the copied folder contains:
-
-   * `config.json`
-   * An `in/` folder with subfolders structured as:
-
-     ```
-     in/
-     └── Artist/
-         └── Album/
-             ├── audio files (.wav, .flac, etc.)
-             ├── folder.png
-             ├── metadata_album.json
-             ├── metadata_artist.json
-             └── metadata_track.json
-     ```
-
-3. Select this directory from the GUI or update `config/settings.json`:
-
-```json
-{
-  "dir": "./my_new_project",
-  "dir_recent": [
-    "./my_new_project"
-  ],
-  "dir_recent_max": 10
-}
-```
-
----
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#create-a-new-project).
 
 ## 🐞 Troubleshooting
 
-| Problem                    | Solution                                          |
-| -------------------------- | ------------------------------------------------- |
-| FFmpeg not found           | Ensure it’s installed and added to system PATH    |
-| GUI won’t launch           | Install `customtkinter` and run with Python 3.9+  |
-| Logs show missing metadata | Check for required `.json` files in album folders |
-| No output generated        | Verify folder names, metadata, and config formats |
-
----
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#-troubleshooting).
 
 ## ✅ Ready to Go
 
-Once set up, you can compile full albums, clear output, and generate embedded cover art with just a few clicks or commands.
+[Continue to this section](Albumus-Audio-Compiler-Setup-Guide#-ready-to-go).
 
-Happy compiling!
+## Compatibility Attribution
+
+Original documentation remains in the linked reference. Codex on behalf of
+`leviscustempris` preserved this URL during the naming migration.

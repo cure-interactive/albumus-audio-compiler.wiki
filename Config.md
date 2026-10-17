@@ -1,145 +1,83 @@
-# Albumus Audio Compiler - Configuration Reference
+# Config
 
-This guide outlines the structure and purpose of configuration files used by the **Albumus Audio Compiler**.
+> Published from `wiki/Config.md` at source commit `9b12e3354e2eda47aaf89686e3f6855734f5b9a0`. Do not edit this generated page directly.
+<!-- paf-wiki-output source=wiki/Config.md commit=9b12e3354e2eda47aaf89686e3f6855734f5b9a0 digest=sha256:aac5f2158ed43b96e7616981074aedf46d24611acdb7fb00faab6795f04717f4 -->
 
-Albumus supports two key configuration files:
 
-1. **Global Settings:** `config/settings.json` – Manages project paths and recent selections
-2. **Project Configuration:** `config.json` (inside each project) – Customizes album output behavior
+This historical URL remains available for existing bookmarks. Continue to the
+[Albumus Audio Compiler - Configuration Reference](Albumus-Audio-Compiler-Configuration-Reference).
 
----
+The original section headings below link to the same sections in that reference.
+
+## Albumus Audio Compiler - Configuration Reference
+
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#albumus-audio-compiler---configuration-reference).
 
 ## 1. Global Settings (`config/settings.json`)
 
-Used by both GUI and CLI scripts to track which project is active and maintain history.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#1-global-settings-configsettingsjson).
 
 ### Example:
-```json
-{
-  "dir": "./example/min",
-  "dir_recent": [
-    "./example/min",
-    "./example/full"
-  ],
-  "dir_recent_max": 10
-}
-````
+
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#example).
 
 ### Fields:
 
-| Key              | Type      | Description                                      |
-| ---------------- | --------- | ------------------------------------------------ |
-| `dir`            | string    | The current working project directory            |
-| `dir_recent`     | string\[] | List of most recently used directories           |
-| `dir_recent_max` | number    | Maximum number of recent directories to remember |
-
----
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#fields).
 
 ## 2. Project Configuration (`config.json` in each project folder)
 
-This file controls how audio is compiled, how album art is generated, and how FFmpeg handles audio encoding.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#2-project-configuration-configjson-in-each-project-folder).
 
 ### Example:
 
-```json
-{
-  "formats": ["flac", "mp3", "ogg", "wav"],
-  "output": {
-    "art_sizes": {
-      "thumb": [64, 64],
-      "cover": [300, 300],
-      "folder": [512, 512],
-      "large": [1000, 1000]
-    },
-    "image_quality": 95,
-    "image_output_format": "JPEG"
-  },
-  "logging": {
-    "log_relative_paths": true
-  },
-  "ffmpeg": {
-    "bitrate_strategy": {
-      "mp3": {
-        "fallback_qscale": 2
-      },
-      "ogg": {
-        "fallback_qscale": 10,
-        "min_quality": 0,
-        "max_quality": 10,
-        "base_bitrate": 64000,
-        "step": 16000
-      }
-    }
-  }
-}
-```
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#example-1).
 
 ### Sections:
 
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#sections).
+
 #### `formats`
 
-* **Type:** array of strings
-* **Options:** `flac`, `mp3`, `ogg`, `wav`
-* **Purpose:** Selects which audio formats to generate.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#formats).
 
 #### `output.art_sizes`
 
-* **Type:** object
-* **Description:** Defines the dimensions of generated `.jpg` images from `folder.png`.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#outputart_sizes).
 
 #### `output.image_quality`
 
-* **Type:** number (0–100)
-* **Purpose:** Sets JPEG quality for output images.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#outputimage_quality).
 
 #### `output.image_output_format`
 
-* **Type:** string
-* **Options:** `JPEG`, `PNG`, etc.
-* **Purpose:** Defines image format used when resizing album art.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#outputimage_output_format).
 
 #### `logging.log_relative_paths`
 
-* **Type:** boolean
-* **Purpose:** Controls whether paths in the log are relative to the project root.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#logginglog_relative_paths).
 
 #### `ffmpeg.bitrate_strategy`
 
-* **Purpose:** Customizes how FFmpeg compresses audio.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#ffmpegbitrate_strategy).
 
 ##### For `mp3`
 
-| Key               | Type   | Description                                |
-| ----------------- | ------ | ------------------------------------------ |
-| `fallback_qscale` | number | Used if source bitrate can't be determined |
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#for-mp3).
 
 ##### For `ogg`
 
-| Key               | Type   | Description                              |
-| ----------------- | ------ | ---------------------------------------- |
-| `fallback_qscale` | number | Default quality level if bitrate missing |
-| `min_quality`     | number | Minimum quality setting                  |
-| `max_quality`     | number | Maximum quality setting                  |
-| `base_bitrate`    | number | Starting bitrate threshold               |
-| `step`            | number | Size of steps between quality levels     |
-
----
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#for-ogg).
 
 ## Where to Place Configs
 
-* Global config:
-
-  * `config/settings.json`
-  * `config/default/settings.json` (fallback used if missing)
-* Project config:
-
-  * `your_project/config.json`
-  * Default fallback at: `config/default/project/config.json`
-
----
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#where-to-place-configs).
 
 ## Notes
 
-* `folder.png` is required for album art generation.
-* All `.json` files must be UTF-8 encoded and well-formed.
-* Track metadata must match the actual audio filenames.
+[Continue to this section](Albumus-Audio-Compiler-Configuration-Reference#notes).
+
+## Compatibility Attribution
+
+Original documentation remains in the linked reference. Codex on behalf of
+`leviscustempris` preserved this URL during the naming migration.
